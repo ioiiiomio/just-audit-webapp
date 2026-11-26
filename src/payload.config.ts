@@ -3,6 +3,7 @@ import { fileURLToPath } from "url";
 import { postgresAdapter } from "@payloadcms/db-postgres";
 import { lexicalEditor } from "@payloadcms/richtext-lexical";
 import { buildConfig } from "payload";
+import type { CollectionConfig, GlobalConfig } from "payload";
 import { s3Storage } from "@payloadcms/storage-s3";
 import sharp from "sharp";
 import { Users } from "./collections/Users";
@@ -15,7 +16,7 @@ import { Hero } from "./globals/Hero";
 import { About } from "./globals/About";
 import { Approach } from "./globals/Approach";
 import { TeamMembers } from "./globals/TeamMembers";
-import {Projects} from "@/collections/Projects";
+import { Projects } from "@/collections/Projects";
 import { WhyUs } from "./globals/WhyUs";
 import { Submissions } from "./collections/Submissions";
 import { Announcements } from "./collections/Announcements";
@@ -30,13 +31,37 @@ import { Pages } from "./collections/Pages";
 import { resendAdapter } from "@payloadcms/email-resend";
 
 // edu section
-import { EducationCategories } from './collections/Education/EducationCategories'
-import { EducationTopics } from './collections/Education/EducationTopics'
-import { EducationMaterials } from './collections/Education/EducationMaterials'
-import {EducationMaterialTypes} from "@/collections/Education/EducationMaterialTypes";
+import { EducationCategories } from "./collections/Education/EducationCategories";
+import { EducationTopics } from "./collections/Education/EducationTopics";
+import { EducationMaterials } from "./collections/Education/EducationMaterials";
+import { EducationMaterialTypes } from "@/collections/Education/EducationMaterialTypes";
+
+import {
+  revalidateAfterChange,
+  revalidateAfterDelete,
+  revalidateGlobalAfterChange,
+} from "@/hooks/revalidate";
 
 const filename = fileURLToPath(import.meta.url);
 const dirname = path.dirname(filename);
+
+// Purge the frontend cache whenever content shown on the site changes.
+const withRevalidate = (c: CollectionConfig): CollectionConfig => ({
+  ...c,
+  hooks: {
+    ...c.hooks,
+    afterChange: [...(c.hooks?.afterChange ?? []), revalidateAfterChange],
+    afterDelete: [...(c.hooks?.afterDelete ?? []), revalidateAfterDelete],
+  },
+});
+
+const withGlobalRevalidate = (g: GlobalConfig): GlobalConfig => ({
+  ...g,
+  hooks: {
+    ...g.hooks,
+    afterChange: [...(g.hooks?.afterChange ?? []), revalidateGlobalAfterChange],
+  },
+});
 
 export default buildConfig({
   admin: {
@@ -51,21 +76,26 @@ export default buildConfig({
     apiKey: process.env.RESEND_API_KEY || "",
   }),
   collections: [
+    // Not rendered on the site — no cache purge
     Users,
-    Media,
-    ContactDetails,
-    Submissions,
-    Services,
-    Announcements,
-    Certificates,
-    NavItems,
-    CareerBenefits,
-    Projects,
-    Pages,
-    EducationCategories,
-    EducationTopics,
-    EducationMaterials,
-    EducationMaterialTypes,
+    Submissions, // form submissions; purging here would flush the cache on every contact form
+
+    // Rendered on the site — purge on change/delete
+    ...[
+      Media,
+      ContactDetails,
+      Services,
+      Announcements,
+      Certificates,
+      NavItems,
+      CareerBenefits,
+      Projects,
+      Pages, // remove the hooks from Pages.ts, otherwise they run twice
+      EducationCategories,
+      EducationTopics,
+      EducationMaterials,
+      EducationMaterialTypes,
+    ].map(withRevalidate),
   ],
   globals: [
     SiteSettings,
@@ -77,7 +107,7 @@ export default buildConfig({
     Interns,
     Footer,
     Careers,
-  ],
+  ].map(withGlobalRevalidate),
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || "",
   typescript: {
@@ -110,23 +140,6 @@ export default buildConfig({
     "https://just-audit-pi.vercel.app",
     "http://localhost:3000",
   ],
-  // plugins: [
-  //   s3Storage({
-  //     collections: {
-  //       media: true,
-  //     },
-  //     bucket: process.env.R2_BUCKET || "",
-  //     config: {
-  //       endpoint: process.env.R2_ENDPOINT,
-  //       region: "auto",
-  //       credentials: {
-  //         accessKeyId: process.env.R2_ACCESS_KEY_ID || "",
-  //         secretAccessKey: process.env.R2_SECRET_ACCESS_KEY || "",
-  //       },
-  //       forcePathStyle: true,
-  //     },
-  //   }),
-  // ],
   plugins: [
     ...(process.env.USE_R2_STORAGE === "true"
         ? [
