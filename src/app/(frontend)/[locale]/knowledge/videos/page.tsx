@@ -24,15 +24,15 @@ const PAGE_SIZE = 9
 const YEAR_BUCKETS = 4 // current year + 3 previous, then "older"
 
 const TITLES: Record<string, string> = {
-    ru: 'Видео материалы | Just Audit',
-    kz: 'Бейне материалдар | Just Audit',
-    en: 'Video Materials | Just Audit',
+    ru: 'Видео материалы | ТОО "JUST audit"',
+    kz: 'Бейне материалдар | ЖШС "JUST audit"',
+    en: 'Video Materials | "JUST audit" LLP',
 }
 
 const DESCRIPTIONS: Record<string, string> = {
-    ru: 'Экспертные видеоматериалы об аудите, финансах и консалтинге от команды JUST AUDIT.',
-    kz: 'JUST AUDIT командасының аудит, қаржы және консалтинг бойынша сарапшы бейне материалдары.',
-    en: 'Expert video content on audit, finance, and consulting from the JUST AUDIT team.',
+    ru: 'Экспертные видеоматериалы об аудите, финансах и консалтинге от команды ТОО "JUST audit".',
+    kz: 'ЖШС "JUST audit" командасының аудит, қаржы және консалтинг бойынша сарапшы бейне материалдары.',
+    en: 'Expert video content on audit, finance, and consulting from the "JUST audit" LLP team.',
 }
 
 const OG_LOCALES: Record<string, string> = { ru: 'ru_KZ', kz: 'kk_KZ', en: 'en_US' }

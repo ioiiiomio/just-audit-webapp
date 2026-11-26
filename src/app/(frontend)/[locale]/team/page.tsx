@@ -17,9 +17,9 @@ const TITLES: Record<string, string> = {
 };
 
 const DESCRIPTIONS: Record<string, string> = {
-    ru: "Аудиторы и консультанты Just Audit — опыт, квалификация и сертификаты",
-    kz: "Just Audit аудиторлары мен кеңесшілері — тәжірибе, біліктілік және сертификаттар",
-    en: "Just Audit auditors and consultants — experience, qualifications and certifications",
+    ru: "Аудиторы и консультанты ТОО \"JUST audit\" — опыт, квалификация и сертификаты",
+    kz: "ЖШС \"JUST audit\" аудиторлары мен кеңесшілері — тәжірибе, біліктілік және сертификаттар",
+    en: "\"JUST audit\" LLP auditors and consultants — experience, qualifications and certifications",
 };
 
 const OG_LOCALES: Record<string, string> = { ru: "ru_KZ", kz: "kk_KZ", en: "en_US" };

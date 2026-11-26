@@ -17,15 +17,15 @@ const BASE_PATH = '/knowledge'
 const SITE = 'https://www.justaudit.kz'
 
 const TITLES: Record<string, string> = {
-  ru: 'База знаний | Just Audit',
-  kz: 'Білім қоры | Just Audit',
-  en: 'Knowledge Base | Just Audit',
+  ru: 'База знаний | ТОО "JUST audit"',
+  kz: 'Білім қоры | ЖШС "JUST audit"',
+  en: 'Knowledge Base | "JUST audit" LLP',
 }
 
 const DESCRIPTIONS: Record<string, string> = {
-  ru: 'Экспертные материалы, видео и семинары от команды JUST AUDIT — аудит, финансы, консалтинг.',
-  kz: 'JUST AUDIT командасының сарапшы материалдары, бейнелері және семинарлары — аудит, қаржы, консалтинг.',
-  en: 'Expert materials, videos, and seminars from the JUST AUDIT team — audit, finance, consulting.',
+  ru: 'Экспертные материалы, видео и семинары от команды ТОО "JUST audit" — аудит, финансы, консалтинг.',
+  kz: 'ЖШС "JUST audit" командасының сарапшы материалдары, бейнелері және семинарлары — аудит, қаржы, консалтинг.',
+  en: 'Expert materials, videos, and seminars from the "JUST audit" LLP team — audit, finance, consulting.',
 }
 
 const OG_LOCALES: Record<string, string> = { ru: 'ru_KZ', kz: 'kk_KZ', en: 'en_US' }

@@ -15,7 +15,7 @@
   "about": {
     "eyebrow": "ABOUT US",
     "title": "JUST AUDIT",
-    "paragraph1": "Just Audit is an audit and consulting firm performing financial statement audits and related services in accordance with ISA, IFRS, and the legislation of the Republic of Kazakhstan.",
+    "paragraph1": "\"JUST audit\" LLP is an audit and consulting firm performing financial statement audits and related services in accordance with ISA, IFRS, and the legislation of the Republic of Kazakhstan.",
     "paragraph2": "The audit opinion confirms the reliability of financial statements — for owners and investors, banks and creditors, government bodies and regulators.",
     "paragraph3": "We work with companies of any size and industry — from private businesses to the quasi-public sector and Astana Hub participants.",
     "principlesEyebrow": "OUR PRINCIPLES",
@@ -156,7 +156,7 @@
   "knowledge": {
     "home": "Home",
     "breadcrumb": "Knowledge Base",
-    "badge": "JUST Audit Knowledge Base",
+    "badge": "\"JUST audit\" LLP Knowledge Base",
     "heroTitleLine1": "Knowledge that",
     "heroTitleLine2": "creates value",
     "subtitle": "Seminars, articles, and expert materials for professionals in audit and financial consulting.",
@@ -165,7 +165,7 @@
     "seminarsTitle": "Text Materials",
     "viewAll": "View All",
     "videosTitle": "Video materials",
-    "imageAlt": "JUST Audit Knowledge Base",
+    "imageAlt": "\"JUST audit\" LLP Knowledge Base",
     "seminarsList": {
       "breadcrumb": "Text Materials",
       "title": "Text Materials",
@@ -199,7 +199,7 @@
     },
     "videosList": {
       "titleLine1": "Video materials",
-      "subtitle": "Expert video content on audit, finance, and consulting from the JUST AUDIT team.",
+      "subtitle": "Expert video content on audit, finance, and consulting from the \"JUST audit\" LLP team.",
       "resultsLabel": "videos",
       "durationUnder10": "Under 10 minutes",
       "duration10to30": "10–30 minutes",

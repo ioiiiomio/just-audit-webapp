@@ -35,27 +35,50 @@ const montserratAlt = Montserrat_Alternates({
   display: "swap",
 });
 
-export const metadata: Metadata = {
-  icons: {
-    icon: [
-      { url: "/icons/favicon-16x16.png", sizes: "16x16", type: "image/png" },
-      { url: "/icons/favicon-32x32.png", sizes: "32x32", type: "image/png" },
-      {
-        url: "/icons/android-chrome-192x192.png",
-        sizes: "192x192",
-        type: "image/png",
-      },
-      {
-        url: "/icons/android-chrome-512x512.png",
-        sizes: "512x512",
-        type: "image/png",
-      },
-    ],
-    shortcut: "/icons/favicon.ico",
-    apple: "/icons/apple-touch-icon.png",
-  },
-  manifest: "/icons/site.webmanifest",
+const ICONS: Metadata["icons"] = {
+  icon: [
+    { url: "/icons/favicon-16x16.png", sizes: "16x16", type: "image/png" },
+    { url: "/icons/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+    {
+      url: "/icons/android-chrome-192x192.png",
+      sizes: "192x192",
+      type: "image/png",
+    },
+    {
+      url: "/icons/android-chrome-512x512.png",
+      sizes: "512x512",
+      type: "image/png",
+    },
+  ],
+  shortcut: "/icons/favicon.ico",
+  apple: "/icons/apple-touch-icon.png",
 };
+
+const SITE_TITLE: Record<string, string> = {
+  ru: 'ТОО "JUST audit"',
+  kz: 'ЖШС "JUST audit"',
+  en: '"JUST audit" LLP',
+};
+
+export async function generateMetadata({
+                                         params,
+                                       }: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+
+  return {
+    title: {
+      default: SITE_TITLE[locale] ?? SITE_TITLE.ru,
+      // Subpages that set their own title get the brand name appended,
+      // e.g. "Семинары | ТОО "JUST audit"". Remove this line if subpage
+      // titles already include the brand name, or it will appear twice.
+      template: `%s | ${SITE_TITLE[locale] ?? SITE_TITLE.ru}`,
+    },
+    icons: ICONS,
+    manifest: "/icons/site.webmanifest",
+  };
+}
 
 type Props = {
   children: React.ReactNode;

@@ -19,9 +19,9 @@ const SITE = 'https://www.justaudit.kz'
 const PAGE_SIZE = 9
 
 const TITLES: Record<string, string> = {
-    ru: 'Текстовые материалы | Just Audit',
-    kz: 'Мәтіндік материалдар | Just Audit',
-    en: 'Text Materials | Just Audit',
+    ru: 'Текстовые материалы | ТОО "JUST audit"',
+    kz: 'Мәтіндік материалдар | ЖШС "JUST audit"',
+    en: 'Text Materials | "JUST audit" LLP',
 }
 
 const DESCRIPTIONS: Record<string, string> = {

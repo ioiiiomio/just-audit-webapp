@@ -21,9 +21,9 @@ export const revalidate = 3600;
 const SITE = "https://www.justaudit.kz";
 
 const TITLES: Record<string, string> = {
-    ru: "Just Audit — Аудит и консалтинг",
-    kz: "Just Audit — Аудит және консалтинг",
-    en: "Just Audit — Audit and Consulting",
+    ru: "ТОО \"JUST audit\" — Аудит и консалтинг",
+    kz: "ЖШС \"JUST audit\" — Аудит және консалтинг",
+    en: "\"JUST audit\" LLP — Audit and Consulting",
 };
 
 const DESCRIPTIONS: Record<string, string> = {
