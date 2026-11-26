@@ -13,7 +13,7 @@ export const Interns: GlobalConfig = {
       localized: true,
       admin: {
         description:
-          'Heading for the internship section, e.g. "Стажировка в Just Audit"',
+          'Heading for the internship section, e.g. "Стажировка в ТОО "JUST audit"',
       },
     },
     {
