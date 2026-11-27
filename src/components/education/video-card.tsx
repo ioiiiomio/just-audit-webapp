@@ -16,9 +16,9 @@ export function VideoCard({ material, variant = 'grid' }: VideoCardProps) {
   return (
       <Link
           href={`/knowledge/videos/${material.slug}`}
-          className="group flex flex-col overflow-hidden rounded-2xl border border-[#EDE9E3] bg-white transition-colors hover:border-[#155335]/30"
+          className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[#EDE9E3] bg-white transition-colors hover:border-[#155335]/30"
       >
-        <div className="relative aspect-video w-full overflow-hidden bg-[#EDE9E3]">
+        <div className="relative aspect-video w-full shrink-0 overflow-hidden bg-[#EDE9E3]">
           {thumbnail ? (
               <Image
                   src={thumbnail}
@@ -45,20 +45,31 @@ export function VideoCard({ material, variant = 'grid' }: VideoCardProps) {
         </div>
 
         <div className="flex flex-1 flex-col gap-2 p-5">
-          <h3 className="font-serif text-base leading-snug text-[#1A1A1A]">{material.title}</h3>
-          {material.excerpt ? (
-              <p className="line-clamp-2 text-sm leading-relaxed text-[#1A1A1A]/60">{material.excerpt}</p>
-          ) : null}
+          {/* Always exactly 2 lines tall, truncated with … */}
+          <h3
+              title={material.title}
+              className="line-clamp-2 h-[2lh] font-serif text-base leading-snug text-[#1A1A1A]"
+          >
+            {material.title}
+          </h3>
+
+          {/* Rendered even when empty so every card reserves the same space */}
+          <p className="line-clamp-2 h-[2lh] text-sm leading-relaxed text-[#1A1A1A]/60">
+            {material.excerpt ?? ''}
+          </p>
 
           {variant === 'grid' ? (
-              <div className="flex flex-wrap items-center gap-3 pt-1 text-xs text-[#1A1A1A]/50">
+              <div className="flex min-w-0 items-center gap-3 whitespace-nowrap pt-1 text-xs text-[#1A1A1A]/50">
                 {topicLabel ? (
-                    <span className="inline-flex items-center gap-1">
-                <Tag className="h-3.5 w-3.5" /> {topicLabel}
+                    <span className="inline-flex min-w-0 items-center gap-1" title={topicLabel}>
+                <Tag className="h-3.5 w-3.5 shrink-0" />
+                <span className="truncate">{topicLabel}</span>
               </span>
                 ) : null}
-                <span>JUST AUDIT</span>
-                {material.publishedDate ? <span>· {formatShortDate(material.publishedDate)}</span> : null}
+                <span className="shrink-0">JUST AUDIT</span>
+                {material.publishedDate ? (
+                    <span className="shrink-0">· {formatShortDate(material.publishedDate)}</span>
+                ) : null}
               </div>
           ) : null}
 
