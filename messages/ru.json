@@ -173,8 +173,8 @@
       "resultsLabel": "материалов",
       "filtersTitle": "Фильтры",
       "materialTypeLabel": "Тип материала",
-      "topicsLabel": "Темы",
-      "allTopicsLabel": "Все темы"
+      "topicsLabel": "Плейлисты",
+      "allTopicsLabel": "Все плейлисты"
     },
     "seminarDetail": {
       "breadcrumb": "Текстовый семинар",

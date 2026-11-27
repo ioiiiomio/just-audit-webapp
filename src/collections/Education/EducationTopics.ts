@@ -4,8 +4,8 @@ import { sanitizeSlug } from './hooks/sanitizeSlug'
 export const EducationTopics: CollectionConfig = {
   slug: 'education-topics',
   labels: {
-    singular: 'Education Topic',
-    plural: 'Education Topics',
+    singular: 'Education Playlist',
+    plural: 'Education Playlists',
   },
   admin: {
     useAsTitle: 'name',
@@ -36,7 +36,7 @@ export const EducationTopics: CollectionConfig = {
       localized: true,
       label: 'Подзаголовок',
       admin: {
-        description: 'Короткая подпись под названием темы на странице видео (необязательно).',
+        description: 'Короткая подпись под названием плейлиста на странице видео (необязательно).',
       },
     },
     {
@@ -45,7 +45,7 @@ export const EducationTopics: CollectionConfig = {
       defaultValue: 0,
       label: 'Порядок секции',
       admin: {
-        description: 'Определяет, в каком порядке темы идут на странице видео. Меньше — выше.',
+        description: 'Определяет, в каком порядке плейлисты идут на странице видео. Меньше — выше.',
       },
     },
   ],

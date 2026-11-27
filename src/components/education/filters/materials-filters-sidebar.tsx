@@ -17,8 +17,8 @@ export function MaterialsFiltersSidebar({
                                             totalCount,
                                             filtersTitle = 'Фильтры',
                                             materialTypeLabel = 'Тип материала',
-                                            topicsLabel = 'Темы',
-                                            allTopicsLabel = 'Все темы',
+                                            topicsLabel = 'Плейлист',
+                                            allTopicsLabel = 'Все плейлисты',
                                         }: MaterialsFiltersSidebarProps) {
     return (
         <aside className="w-full shrink-0 space-y-6 lg:w-72">

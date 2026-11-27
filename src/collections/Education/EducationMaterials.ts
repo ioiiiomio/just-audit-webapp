@@ -83,15 +83,15 @@ export const EducationMaterials: CollectionConfig = {
         {
             name: 'topics',
             type: 'array',
-            label: 'Темы',
+            label: 'Плейлисты',
             fields: [
                 { name: 'topic', type: 'relationship', relationTo: 'education-topics', required: true },
                 {
                     name: 'order',
                     type: 'number',
-                    label: 'Порядок внутри темы',
+                    label: 'Порядок внутри плейлиста',
                     defaultValue: 0,
-                    admin: { description: 'Меньше — выше в списке этой темы' },
+                    admin: { description: 'Меньше — выше в списке этого плейлиста' },
                 },
             ],
         },
