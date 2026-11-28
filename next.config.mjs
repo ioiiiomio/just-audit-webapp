@@ -5,9 +5,8 @@ const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  // 'standalone' is only needed for the Docker/VPS deploy.
-  // Netlify's adapter does its own bundling and breaks if this is set.
-  output: process.env.NETLIFY ? undefined : "standalone",
+  // Self-hosted on a Hoster.kz VPS: the Docker runner boots .next/standalone.
+  output: "standalone",
 
   // Fixes the stray-lockfile workspace-root warning.
   outputFileTracingRoot: import.meta.dirname,
@@ -16,7 +15,7 @@ const nextConfig = {
   images: {
     // Payload media is served from our own /api/media/... (relative URLs don't need this).
     // Only list external hosts you actually load images from — "**" lets anyone use
-    // /_next/image as a free image proxy on your Vercel bill.
+    // /_next/image as a free image proxy on your own server.
     remotePatterns: [
       { protocol: "https", hostname: "www.justaudit.kz" },
       { protocol: "https", hostname: "justaudit.kz" },

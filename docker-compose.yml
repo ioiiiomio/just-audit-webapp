@@ -1,55 +1,118 @@
-version: "3.9"
+# Production stack for the Hoster.kz VPS.
+#
+#   docker compose pull && docker compose up -d
+#
+# The app image is built on this machine by scripts/deploy.sh — `next build`
+# prerenders pages through Payload, so it needs the live database and cannot
+# run on a CI runner. Pin a release with APP_IMAGE=justaudit-app:<sha>.
+#
+# This VPS also hosts Nextcloud + OnlyOffice behind the system nginx, which
+# owns :80/:443 — so there is no Caddy here. nginx reverse-proxies
+# www.justaudit.kz to the app on 127.0.0.1:3000 (see deploy/nginx/).
+#
+# Postgres is published on 127.0.0.1 only (the build reaches it over
+# --network=host); ufw keeps it off the public interface. Our Redis stays on
+# the internal compose network, separate from the system redis-server on 6379.
+
+name: justaudit
 
 services:
   postgres:
-    image: postgres:16-alpine
+    # Must be >= the Neon server version the dump was taken from.
+    image: postgres:${POSTGRES_TAG:-17-alpine}
     restart: unless-stopped
     environment:
       POSTGRES_USER: payload
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-payload}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
       POSTGRES_DB: justaudit
     volumes:
       - pg_data:/var/lib/postgresql/data
     ports:
-      - "5432:5432"
+      # Loopback only — used by the image build and by `psql` over an SSH tunnel.
+      - "127.0.0.1:5432:5432"
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U payload"]
-      interval: 5s
+      test: ["CMD-SHELL", "pg_isready -U payload -d justaudit"]
+      interval: 10s
       timeout: 5s
       retries: 5
+    logging: &default_logging
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  redis:
+    # Backs the form rate limiter. Data is disposable — AOF only so counters
+    # survive a restart.
+    image: redis:7-alpine
+    restart: unless-stopped
+    command:
+      - redis-server
+      - --appendonly
+      - "yes"
+      - --maxmemory
+      - 128mb
+      - --maxmemory-policy
+      - allkeys-lru
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    logging: *default_logging
+
+  srh:
+    # serverless-redis-http: speaks the Upstash REST protocol in front of a
+    # plain Redis, so src/lib/rate-limit.ts keeps using @upstash/ratelimit
+    # unchanged — only UPSTASH_REDIS_REST_URL/TOKEN point here instead.
+    image: hiett/serverless-redis-http:latest
+    restart: unless-stopped
+    environment:
+      SRH_MODE: env
+      SRH_TOKEN: ${SRH_TOKEN:?set SRH_TOKEN in .env}
+      SRH_CONNECTION_STRING: redis://redis:6379
+    depends_on:
+      redis:
+        condition: service_healthy
+    logging: *default_logging
 
   app:
-    build:
-      context: .
-      dockerfile: Dockerfile
+    image: ${APP_IMAGE:-justaudit-app:latest}
     restart: unless-stopped
+    env_file: .env
+    environment:
+      NODE_ENV: production
+      # Internal connections win over whatever .env happens to carry.
+      DATABASE_URI: postgres://payload:${POSTGRES_PASSWORD}@postgres:5432/justaudit
+      UPSTASH_REDIS_REST_URL: http://srh:80
+      UPSTASH_REDIS_REST_TOKEN: ${SRH_TOKEN}
+    ports:
+      # Reachable only by the system nginx on this host.
+      - "127.0.0.1:3000:3000"
+    volumes:
+      # ISR pages and the next/image cache live here — without a volume every
+      # redeploy throws them away and the first visitors pay for a cold render.
+      - next_cache:/app/.next/cache
     depends_on:
       postgres:
         condition: service_healthy
-    environment:
-      DATABASE_URI: postgres://payload:${POSTGRES_PASSWORD:-payload}@postgres:5432/justaudit
-      PAYLOAD_SECRET: ${PAYLOAD_SECRET}
-      NEXT_PUBLIC_SERVER_URL: ${NEXT_PUBLIC_SERVER_URL:-https://justaudit.kz}
-    volumes:
-      - uploads:/app/uploads
-    ports:
-      - "3000:3000"
-
-  caddy:
-    image: caddy:2-alpine
-    restart: unless-stopped
-    depends_on:
-      - app
-    ports:
-      - "80:80"
-      - "443:443"
-    volumes:
-      - ./Caddyfile:/etc/caddy/Caddyfile
-      - caddy_data:/data
-      - caddy_config:/config
+      srh:
+        condition: service_started
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:3000/ru').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    logging: *default_logging
 
 volumes:
   pg_data:
-  uploads:
-  caddy_data:
-  caddy_config:
+  redis_data:
+  next_cache:
