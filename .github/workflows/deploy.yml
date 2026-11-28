@@ -33,8 +33,15 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      # payload generate:types reads the config only — no database needed.
+      # Both generators read the config only — no database needed. importMap.js
+      # is gitignored and imported by the admin route files, so tsc cannot run
+      # until it has been generated. USE_R2_STORAGE matters here for the same
+      # reason it does in the Dockerfile: it decides whether the S3 plugin's
+      # components land in the map.
       - run: pnpm generate:types
+      - run: pnpm generate:importmap
+        env:
+          USE_R2_STORAGE: "true"
       - run: pnpm exec tsc --noEmit
 
   release:
