@@ -1,7 +1,15 @@
 node_modules
 .next
 .git
+.github
+.idea
+.vscode
+backup
 uploads
+media
+scripts
 *.log
 .env
-.env.local
+.env.*
+docker-compose*.yml
+deploy

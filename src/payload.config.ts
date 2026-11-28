@@ -131,13 +131,13 @@ export default buildConfig({
   cors: [
     "https://justaudit.kz",
     "https://www.justaudit.kz",
-    "https://just-audit-pi.vercel.app",
+    "https://stage.justaudit.kz", // VPS smoke-test host during the cutover
     "http://localhost:3000",
   ],
   csrf: [
     "https://justaudit.kz",
     "https://www.justaudit.kz",
-    "https://just-audit-pi.vercel.app",
+    "https://stage.justaudit.kz",
     "http://localhost:3000",
   ],
   plugins: [
