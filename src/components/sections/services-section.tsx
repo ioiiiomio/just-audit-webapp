@@ -2,7 +2,9 @@
 import { getPayload } from "payload";
 import config from "@payload-config";
 import { getTranslations } from "next-intl/server";
-import { serviceIcons } from "@/lib/service-icons";
+import { ArrowRight, Briefcase } from "lucide-react";
+import { Link } from "@/i18n/navigation";
+import { resolveIcon } from "@/lib/resolve-icon";
 import { Container } from "@/components/ui/container";
 
 export async function ServicesSection({ locale }: { locale: string }) {
@@ -29,22 +31,28 @@ export async function ServicesSection({ locale }: { locale: string }) {
 
         <div className="mt-16 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {services.map((service) => {
-            const Icon = serviceIcons[service.icon as keyof typeof serviceIcons];
+            // Fall back to a neutral icon so a bad CMS value never leaves an empty circle
+            const Icon = resolveIcon(service.icon) ?? Briefcase;
             return (
-              <div
+              <Link
                 key={service.id}
-                className="rounded-2xl bg-white p-8 text-center shadow-sm"
+                href={`/services/${service.slug}`}
+                className="group flex flex-col rounded-2xl bg-white p-8 text-center shadow-sm transition-shadow hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-green"
               >
                 <div className="mx-auto flex size-16 items-center justify-center rounded-full bg-brand-green/10">
-                  {Icon && <Icon className="size-7 text-brand-green" />}
+                  <Icon className="size-7 text-brand-green" />
                 </div>
                 <h3 className="mt-6 font-heading text-lg font-bold uppercase text-brand-green">
                   {service.title}
                 </h3>
-                <p className="mt-4 font-body text-sm text-brand-black/80">
+                <p className="mt-4 flex-1 font-body text-sm text-brand-black/80">
                   {service.shortDescription}
                 </p>
-              </div>
+                <span className="mt-6 inline-flex items-center justify-center gap-2 text-sm font-medium text-brand-green">
+                  {t("more")}
+                  <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden />
+                </span>
+              </Link>
             );
           })}
         </div>

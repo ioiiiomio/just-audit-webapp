@@ -62,7 +62,12 @@
   },
   "services": {
     "eyebrow": "SERVICES",
-    "title": "Audit and consulting for businesses of any size"
+    "title": "Audit and consulting for businesses of any size",
+    "more": "Learn more",
+    "back": "All services",
+    "gallery": "Photos",
+    "reviews": "Client reviews",
+    "ctaTitle": "Let's discuss your needs"
   },
   "whyUs": {
     "eyebrow": "WHY CLIENTS TRUST US",

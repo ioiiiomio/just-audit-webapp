@@ -10,6 +10,7 @@ import * as migration_20261023_115811_announcement_modal from './20261023_115811
 import * as migration_20261023_122640_announcement_modal from './20261023_122640_announcement_modal';
 import * as migration_20261023_123047_announcement_modal from './20261023_123047_announcement_modal';
 import * as migration_20261023_123143_announcement_modal from './20261023_123143_announcement_modal';
+import * as migration_20261215_183728_service_pages from './20261215_183728_service_pages';
 
 export const migrations = [
   {
@@ -70,6 +71,11 @@ export const migrations = [
   {
     up: migration_20261023_123143_announcement_modal.up,
     down: migration_20261023_123143_announcement_modal.down,
-    name: '20261023_123143_announcement_modal'
+    name: '20261023_123143_announcement_modal',
+  },
+  {
+    up: migration_20261215_183728_service_pages.up,
+    down: migration_20261215_183728_service_pages.down,
+    name: '20261215_183728_service_pages'
   },
 ];

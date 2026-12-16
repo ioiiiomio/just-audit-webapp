@@ -11,3 +11,6 @@ src/payload-types.ts
 .vercel
 .env*
 backup
+.claude/settings.local.json
+
+/media

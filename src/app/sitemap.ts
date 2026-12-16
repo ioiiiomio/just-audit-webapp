@@ -27,9 +27,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const payload = await getPayload({ config });
     const base = { depth: 0, pagination: false, locale: "ru" } as const;
 
-    const [pages, projects, articles, videos, topics] = await Promise.all([
+    const [pages, projects, services, articles, videos, topics] = await Promise.all([
         payload.find({ ...base, collection: "pages", select: { slug: true, updatedAt: true } }),
         payload.find({ ...base, collection: "projects", select: { slug: true, updatedAt: true } }),
+        payload.find({ ...base, collection: "services", select: { slug: true, updatedAt: true } }),
         payload.find({
             ...base,
             collection: "education-materials",
@@ -62,6 +63,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         // CMS content
         ...pages.docs.map((d) => ({ path: `/${d.slug}`, lastModified: d.updatedAt })),
         ...projects.docs.map((d) => ({ path: `/projects/${d.slug}`, lastModified: d.updatedAt })),
+        ...services.docs.map((d) => ({ path: `/services/${d.slug}`, lastModified: d.updatedAt })),
         ...articles.docs.map((d) => ({ path: `/knowledge/seminars/${d.slug}`, lastModified: d.updatedAt })),
         ...videos.docs.map((d) => ({ path: `/knowledge/videos/${d.slug}`, lastModified: d.updatedAt })),
         ...topics.docs.map((d) => ({ path: `/knowledge/videos/${d.slug}`, lastModified: d.updatedAt })),

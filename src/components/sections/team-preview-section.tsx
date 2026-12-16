@@ -17,6 +17,16 @@ const VIEW_ALL_FALLBACK: Record<Locale, string> = {
     kz: "бүкіл команда",
     en: "whole team",
 };
+const READ_MORE: Record<Locale, string> = {
+    ru: "Подробнее",
+    kz: "Толығырақ",
+    en: "Read more",
+};
+const CLOSE: Record<Locale, string> = {
+    ru: "Закрыть",
+    kz: "Жабу",
+    en: "Close",
+};
 const HOMEPAGE_LIMIT = 12;
 
 const mediaUrl = (m: number | Media | null | undefined) =>
@@ -68,6 +78,8 @@ export async function TeamPreviewSection({ locale }: { locale: string }) {
                             members={carouselMembers}
                             viewAllHref={`/${l}/team`}
                             viewAllLabel={team.viewAllLabel || VIEW_ALL_FALLBACK[l]}
+                            readMoreLabel={READ_MORE[l]}
+                            closeLabel={CLOSE[l]}
                         />
                     </Container>
                 </section>

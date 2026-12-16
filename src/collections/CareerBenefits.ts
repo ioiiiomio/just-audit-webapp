@@ -1,5 +1,6 @@
 // src/collections/CareerBenefits.ts
 import type { CollectionConfig } from "payload";
+import { validateIcon } from "@/hooks/validate-icon";
 
 export const CareerBenefits: CollectionConfig = {
   slug: "career-benefits",
@@ -10,6 +11,9 @@ export const CareerBenefits: CollectionConfig = {
   },
   access: {
     read: () => true,
+  },
+  hooks: {
+    beforeValidate: [validateIcon()],
   },
   fields: [
     {
@@ -24,7 +28,7 @@ export const CareerBenefits: CollectionConfig = {
       required: true,
       admin: {
         description:
-          "Exact PascalCase icon name from lucide-react (e.g. TrendingUp, GraduationCap, Globe, Users, Rocket). See lucide.dev/icons for the full list.",
+          "Icon name from lucide.dev/icons, e.g. TrendingUp or graduation-cap.",
       },
     },
     {
