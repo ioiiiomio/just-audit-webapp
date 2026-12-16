@@ -124,7 +124,7 @@ async function VideoDetailPage({ locale, slug }: { locale: Locale; slug: string 
 
         <section className="mx-auto max-w-6xl px-6 pb-14 pt-6 lg:px-16">
           <div className="grid gap-8 lg:grid-cols-[1fr_360px]">
-            <div className="overflow-hidden rounded-2xl bg-black">
+            <div className="self-start overflow-hidden rounded-2xl bg-black">
               {provider === 'youtube' && youtubeId ? (
                   <div className="aspect-video">
                     <iframe

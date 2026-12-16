@@ -1,6 +1,6 @@
 // src/collections/Submissions.ts
 import type { CollectionConfig } from "payload";
-import { sendTelegramNotification } from "@/lib/telegram";
+import { sendTelegramNotification, escapeHtml as e } from "@/lib/telegram";
 
 const NAME_REGEX = /^[A-Za-zА-Яа-яЁё\s-]+$/;
 // Accepts +7XXXXXXXXXX or 8XXXXXXXXXX, with optional spaces/dashes/parens
@@ -123,31 +123,31 @@ export const Submissions: CollectionConfig = {
               : null;
 
           if (resumeUrl) {
-            resumeLine = `📎 <a href="${resumeUrl}">Резюме</a>`;
+            resumeLine = `📎 <a href="${e(resumeUrl)}">Резюме</a>`;
           } else {
             resumeLine = "📎 Резюме прикреплено (ссылка недоступна)";
           }
         }
 
         const message =
-          doc.type === "career"
-            ? `
+            doc.type === "career"
+                ? `
 🧑‍💼 <b>Новая заявка на вакансию — Just Audit</b>
-👤 ${doc.name}
-📞 ${doc.phone}
-✉️ ${doc.email}
-🏙️ ${doc.city ?? "—"}
-💼 ${doc.position ?? "—"}
+👤 ${e(doc.name)}
+📞 ${e(doc.phone)}
+✉️ ${e(doc.email)}
+🏙️ ${e(doc.city ?? "—")}
+💼 ${e(doc.position ?? "—")}
 ${resumeLine}
-💬 ${doc.comment ?? "—"}
+💬 ${e(doc.comment ?? "—")}
             `.trim()
-            : `
+                : `
 🔔 <b>Новая заявка — Just Audit</b>
-👤 ${doc.name}
-📞 ${doc.phone}
-✉️ ${doc.email}
-🏢 ${doc.company ?? "—"}
-💬 ${doc.comment ?? "—"}
+👤 ${e(doc.name)}
+📞 ${e(doc.phone)}
+✉️ ${e(doc.email)}
+🏢 ${e(doc.company ?? "—")}
+💬 ${e(doc.comment ?? "—")}
             `.trim();
 
         await sendTelegramNotification(message);
