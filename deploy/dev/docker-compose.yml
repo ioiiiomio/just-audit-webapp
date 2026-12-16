@@ -1,0 +1,115 @@
+# Dev stack for dev.justaudit.kz on the same VPS as prod — fully separate
+# from it: own compose project, database, Redis, media folder and ports.
+#
+#   /opt/justaudit-dev/{.env,docker-compose.yml,app/,media/}
+#   app       127.0.0.1:3001  (nginx: deploy/nginx/dev.justaudit.kz.conf)
+#   postgres  127.0.0.1:5433
+#
+# Media lives on disk in ./media (no R2), and RESEND/TELEGRAM are blank in
+# .env, so nothing here writes to prod storage or messages anyone.
+# Deployed by scripts/deploy-dev.sh.
+
+name: justaudit-dev
+
+services:
+  postgres:
+    # Must be >= the Neon server version the dump was taken from.
+    image: postgres:${POSTGRES_TAG:-17-alpine}
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: payload
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: justaudit
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    ports:
+      # Loopback only — used by the image build and by `psql` over an SSH tunnel.
+      - "127.0.0.1:5433:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U payload -d justaudit"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    logging: &default_logging
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  redis:
+    # Backs the form rate limiter. Data is disposable — AOF only so counters
+    # survive a restart.
+    image: redis:7-alpine
+    restart: unless-stopped
+    command:
+      - redis-server
+      - --appendonly
+      - "yes"
+      - --maxmemory
+      - 128mb
+      - --maxmemory-policy
+      - allkeys-lru
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    logging: *default_logging
+
+  srh:
+    # serverless-redis-http: speaks the Upstash REST protocol in front of a
+    # plain Redis, so src/lib/rate-limit.ts keeps using @upstash/ratelimit
+    # unchanged — only UPSTASH_REDIS_REST_URL/TOKEN point here instead.
+    image: hiett/serverless-redis-http:latest
+    restart: unless-stopped
+    environment:
+      SRH_MODE: env
+      SRH_TOKEN: ${SRH_TOKEN:?set SRH_TOKEN in .env}
+      SRH_CONNECTION_STRING: redis://redis:6379
+    depends_on:
+      redis:
+        condition: service_healthy
+    logging: *default_logging
+
+  app:
+    image: ${APP_IMAGE:-justaudit-dev-app:latest}
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      NODE_ENV: production
+      # Internal connections win over whatever .env happens to carry.
+      DATABASE_URI: postgres://payload:${POSTGRES_PASSWORD}@postgres:5432/justaudit
+      UPSTASH_REDIS_REST_URL: http://srh:80
+      UPSTASH_REDIS_REST_TOKEN: ${SRH_TOKEN}
+    ports:
+      # Reachable only by the system nginx on this host.
+      - "127.0.0.1:3001:3000"
+    volumes:
+      # ISR pages and the next/image cache live here — without a volume every
+      # redeploy throws them away and the first visitors pay for a cold render.
+      - next_cache:/app/.next/cache
+      # Uploads (Payload staticDir "media", relative to /app). Owned by uid 1001.
+      - ./media:/app/media
+    depends_on:
+      postgres:
+        condition: service_healthy
+      srh:
+        condition: service_started
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:3000/ru').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    logging: *default_logging
+
+volumes:
+  pg_data:
+  redis_data:
+  next_cache:

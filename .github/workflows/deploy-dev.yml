@@ -1,0 +1,80 @@
+# Push to `dev` → typecheck → release to dev.justaudit.kz.
+#
+# Same VPS and SSH secrets as deploy.yml, but a separate stack in
+# /opt/justaudit-dev (own DB, media and ports — see deploy/dev/). Shares the
+# `deploy` concurrency group so prod and dev never build on the VPS at once.
+#
+# To refresh the dev data from prod, run this workflow by hand with
+# refresh_data ticked.
+name: deploy-dev
+
+on:
+  push:
+    branches: [dev]
+  workflow_dispatch:
+    inputs:
+      refresh_data:
+        description: Replace the dev database and media with a fresh copy of prod
+        type: boolean
+        default: false
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  typecheck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm generate:types
+      # Dev stores media on disk, so the map is generated without the S3 plugin.
+      - run: pnpm generate:importmap
+      - run: pnpm exec tsc --noEmit
+
+  release:
+    needs: typecheck
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Prepare SSH
+        env:
+          SSH_KEY: ${{ secrets.SSH_KEY }}
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_PORT: ${{ secrets.SSH_PORT }}
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/id_deploy
+          chmod 600 ~/.ssh/id_deploy
+          ssh-keyscan -p "${SSH_PORT:-22}" "$SSH_HOST" >> ~/.ssh/known_hosts 2>/dev/null
+
+      - name: Sync the working tree to the VPS
+        env:
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+          SSH_PORT: ${{ secrets.SSH_PORT }}
+        run: |
+          rsync -az --delete \
+            --exclude .git --exclude node_modules --exclude .next \
+            -e "ssh -i ~/.ssh/id_deploy -p ${SSH_PORT:-22}" \
+            ./ "$SSH_USER@$SSH_HOST:/opt/justaudit-dev/app/"
+
+      - name: Build and release
+        env:
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+          SSH_PORT: ${{ secrets.SSH_PORT }}
+          TAG: ${{ github.sha }}
+          REFRESH: ${{ inputs.refresh_data && '1' || '' }}
+        run: |
+          ssh -i ~/.ssh/id_deploy -p "${SSH_PORT:-22}" "$SSH_USER@$SSH_HOST" \
+            "cd /opt/justaudit-dev/app && REFRESH_DATA=$REFRESH ./scripts/deploy-dev.sh ${TAG::12}"
