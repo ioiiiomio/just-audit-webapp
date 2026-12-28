@@ -19,7 +19,7 @@ export async function ServicesSection({ locale }: { locale: string }) {
   });
 
   return (
-    <section id="services" className="bg-brand-milk py-14 lg:py-20">
+    <section id="services" className="bg-brand-milk py-16 lg:py-24">
       <Container>
         <div className="mx-auto max-w-3xl text-center">
           <span className="font-label text-sm font-bold uppercase tracking-wide text-brand-green">

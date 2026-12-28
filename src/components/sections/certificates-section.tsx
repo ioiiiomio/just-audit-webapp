@@ -29,7 +29,7 @@ export async function CertificatesSection({
   if (certificates.length === 0) return null;
 
   return (
-    <section id="certificates" className="bg-brand-milk py-14 lg:py-20">
+    <section id="certificates" className="bg-brand-milk py-16 lg:py-24">
       <Container>
         <div className="mb-12 text-center">
           <h2 className="font-heading text-4xl font-bold text-brand-green sm:text-5xl">
