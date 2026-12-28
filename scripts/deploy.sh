@@ -44,8 +44,35 @@ for _ in $(seq 1 60); do
   sleep 2
 done
 
-echo "==> Building $IMAGE"
 export BUILD_DATABASE_URI="postgres://payload:${POSTGRES_PASSWORD}@127.0.0.1:5432/justaudit"
+
+# Migrations run before the build because `next build` prerenders against this
+# database and fails on any column the new code expects. The previous release
+# keeps serving meanwhile, so a migration must stay compatible with it: add in
+# one release, drop in the next.
+echo "==> Backing up the database"
+mkdir -p "$STACK_DIR/backup"
+BACKUP="$STACK_DIR/backup/pre-deploy-$TAG.dump"
+(umask 077; "${COMPOSE[@]}" exec -T postgres pg_dump -U payload -d justaudit -Fc </dev/null >"$BACKUP")
+ls -1t "$STACK_DIR"/backup/pre-deploy-*.dump | tail -n +11 | xargs -r rm --
+
+echo "==> Running Payload migrations"
+# A batch -1 row means someone ran Payload in dev mode against this database.
+# `payload migrate` would then stop at a prompt nobody can answer here.
+if [ "$("${COMPOSE[@]}" exec -T postgres psql -U payload -d justaudit -Atc \
+  'SELECT count(*) FROM payload_migrations WHERE batch = -1' </dev/null)" != "0" ]; then
+  echo "payload_migrations has a dev-mode marker (batch -1): check the schema," >&2
+  echo "delete that row, then deploy again." >&2
+  exit 1
+fi
+DOCKER_BUILDKIT=1 docker build -q --target deps -t justaudit-deps "$APP_DIR" </dev/null >/dev/null
+docker run --rm --network=host \
+  -v "$APP_DIR:/src:ro" \
+  -e NODE_ENV=production \
+  -e PAYLOAD_SECRET -e DATABASE_URI="$BUILD_DATABASE_URI" -e USE_R2_STORAGE= \
+  justaudit-deps sh -c 'cp -r /src/. /work && cd /work && ln -s /app/node_modules node_modules && node node_modules/payload/bin.js migrate' </dev/null
+
+echo "==> Building $IMAGE"
 DOCKER_BUILDKIT=1 docker build \
   --network=host \
   --build-arg USE_R2_STORAGE="${USE_R2_STORAGE:-}" \
