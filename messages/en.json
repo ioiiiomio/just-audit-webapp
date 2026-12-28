@@ -66,6 +66,7 @@
     "more": "Learn more",
     "back": "All services",
     "gallery": "Photos",
+    "openPhoto": "Open photo",
     "reviews": "Client reviews",
     "ctaTitle": "Let's discuss your needs"
   },
@@ -97,6 +98,12 @@
   },
   "contact": {
     "title": "Let's discuss your business needs",
+    "map": {
+      "title": "Our offices",
+      "mapTitle": "Map",
+      "yandex": "Open in Yandex Maps",
+      "twoGis": "Open in 2GIS"
+    },
     "paragraph1": "If your company needs an audit, financial analysis, or advice on accounting and taxation — get in touch with us.",
     "paragraph2": "We will carefully review your situation and offer the optimal solution.",
     "form": {

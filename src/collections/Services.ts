@@ -26,6 +26,16 @@ export const Services: CollectionConfig = {
 
   hooks: {
     beforeValidate: [validateIcon()],
+    // A review can't exist without its service, so remove them together
+    beforeDelete: [
+      async ({ id, req }) => {
+        await req.payload.delete({
+          collection: "reviews",
+          where: { service: { equals: id } },
+          req,
+        });
+      },
+    ],
   },
 
   fields: [
@@ -107,50 +117,20 @@ export const Services: CollectionConfig = {
             },
           ],
         },
-        {
-          label: "Reviews",
-          fields: [
-            {
-              name: "reviews",
-              type: "array",
-              labels: { singular: "Review", plural: "Reviews" },
-              admin: { initCollapsed: true },
-              fields: [
-                {
-                  type: "row",
-                  fields: [
-                    {
-                      name: "author",
-                      type: "text",
-                      required: true,
-                      admin: { width: "50%" },
-                    },
-                    {
-                      name: "role",
-                      label: "Position / company",
-                      type: "text",
-                      localized: true,
-                      admin: { width: "50%" },
-                    },
-                  ],
-                },
-                {
-                  name: "text",
-                  type: "textarea",
-                  required: true,
-                  localized: true,
-                },
-                {
-                  name: "rating",
-                  type: "number",
-                  min: 1,
-                  max: 5,
-                  admin: { description: "Optional, 1–5 stars" },
-                },
-              ],
-            },
-          ],
-        },
+      ],
+    },
+    {
+      // Replaced by the Reviews collection. Kept only so its tables survive this
+      // release: the running site still reads them until the new build is live.
+      // Delete the field (and create a migration) in the next release.
+      name: "reviews",
+      type: "array",
+      hidden: true,
+      fields: [
+        { name: "author", type: "text", required: true },
+        { name: "role", type: "text", localized: true },
+        { name: "text", type: "textarea", required: true, localized: true },
+        { name: "rating", type: "number", min: 1, max: 5 },
       ],
     },
   ],
