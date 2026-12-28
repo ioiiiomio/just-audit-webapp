@@ -30,7 +30,7 @@ export async function ReviewsSection({ locale }: { locale: string }) {
   if (reviews.length === 0) return null;
 
   return (
-    <section id="reviews" className="bg-brand-milk py-14 lg:py-20">
+    <section id="reviews" className="bg-brand-milk py-16 lg:py-24">
       <Container>
         <h2 className="mb-12 text-center font-heading text-4xl font-bold text-brand-green sm:text-5xl">
           {t("reviews")}

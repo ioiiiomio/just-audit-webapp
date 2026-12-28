@@ -83,6 +83,8 @@ export default async function HomePage({ params }: Props) {
 
             <ServicesSection locale={locale} />
 
+            <ReviewsSection locale={locale} />
+
             <AboutSection
                 {...about}
                 eyebrow={about.eyebrow ?? ""}
@@ -104,8 +106,6 @@ export default async function HomePage({ params }: Props) {
             <CertificatesSection locale={locale} />
 
             <ClientsSection locale={locale} />
-
-            <ReviewsSection locale={locale} />
 
             <WhyUsSection
                 {...whyUs}

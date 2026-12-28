@@ -97,38 +97,41 @@ export function SpecialistsGrid({
         );
       })}
 
-      <div className="grid gap-8 sm:grid-cols-2">
-        {rest.map((member, index) => {
-          const id = member.id ?? `rest-${index}`;
+      {/* Skip the empty grid: space-y would still add a gap for it */}
+      {rest.length > 0 && (
+        <div className="grid gap-8 sm:grid-cols-2">
+          {rest.map((member, index) => {
+            const id = member.id ?? `rest-${index}`;
 
-          return (
-            <div
-              key={id}
-              className="flex gap-5 rounded-2xl bg-white p-6 sm:gap-6 sm:p-8"
-            >
-              {/* Small photo beside the text on every screen size (was full-width on mobile) */}
-              <div className="relative aspect-[4/5] w-20 shrink-0 self-start overflow-hidden rounded-xl sm:w-28">
-                <MemberPhoto member={member} sizes="112px" />
+            return (
+              <div
+                key={id}
+                className="flex gap-5 rounded-2xl bg-white p-6 sm:gap-6 sm:p-8"
+              >
+                {/* Small photo beside the text on every screen size (was full-width on mobile) */}
+                <div className="relative aspect-[4/5] w-20 shrink-0 self-start overflow-hidden rounded-xl sm:w-28">
+                  <MemberPhoto member={member} sizes="112px" />
+                </div>
+                <div className="min-w-0 flex-1">
+                  <h3 className="font-heading text-lg font-bold text-brand-green">
+                    {member.name}
+                  </h3>
+                  {member.position && (
+                    <p className="mt-1 font-label text-xs font-bold uppercase tracking-wide text-amber-700">
+                      {member.position}
+                    </p>
+                  )}
+                  {member.bio && (
+                    <p className="mt-4 whitespace-pre-line font-body text-sm text-brand-black">
+                      {member.bio}
+                    </p>
+                  )}
+                </div>
               </div>
-              <div className="min-w-0 flex-1">
-                <h3 className="font-heading text-lg font-bold text-brand-green">
-                  {member.name}
-                </h3>
-                {member.position && (
-                  <p className="mt-1 font-label text-xs font-bold uppercase tracking-wide text-amber-700">
-                    {member.position}
-                  </p>
-                )}
-                {member.bio && (
-                  <p className="mt-4 whitespace-pre-line font-body text-sm text-brand-black">
-                    {member.bio}
-                  </p>
-                )}
-              </div>
-            </div>
-          );
-        })}
-      </div>
+            );
+          })}
+        </div>
+      )}
     </div>
   );
 }
