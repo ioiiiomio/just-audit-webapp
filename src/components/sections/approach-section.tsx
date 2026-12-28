@@ -26,7 +26,7 @@ export function ApproachSection({
       : "/images/approach-desk.png";
 
   return (
-    <section className="relative overflow-hidden py-20 lg:py-28">
+    <section className="relative overflow-hidden py-14 lg:py-20">
       <Image
         src={imageUrl ?? "/images/approach-desk.png"}
         alt=""
@@ -41,7 +41,7 @@ export function ApproachSection({
         <h2 className="mt-4 font-heading text-4xl font-bold text-brand-green sm:text-5xl">
           {title}
         </h2>
-        <div className="mt-16 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-10 lg:mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {items.map((item, index) => (
             <div
               key={index}

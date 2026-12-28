@@ -22,7 +22,7 @@ export async function OfficeMap({ locale, contactDetails }: OfficeMapProps) {
   if (offices.length === 0) return null;
 
   return (
-    <Container className="mt-16 lg:mt-24">
+    <Container className="mt-14 lg:mt-20">
       <OfficeMapClient
         offices={offices}
         locale={locale}
