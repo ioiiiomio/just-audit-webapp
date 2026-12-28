@@ -81,6 +81,8 @@ export default async function HomePage({ params }: Props) {
                 ctaLabel={hero.ctaLabel ?? ""}
             />
 
+            <ServicesSection locale={locale} />
+
             <AboutSection
                 {...about}
                 eyebrow={about.eyebrow ?? ""}
@@ -98,8 +100,11 @@ export default async function HomePage({ params }: Props) {
             />
 
             <TeamPreviewSection locale={locale} />
+
             <CertificatesSection locale={locale} />
-            <ServicesSection locale={locale} />
+
+            <ClientsSection locale={locale} />
+
             <ReviewsSection locale={locale} />
 
             <WhyUsSection
@@ -109,7 +114,6 @@ export default async function HomePage({ params }: Props) {
                 points={whyUs.points ?? []}
             />
 
-            <ClientsSection locale={locale} />
             <ContactSection locale={locale} />
         </main>
     );

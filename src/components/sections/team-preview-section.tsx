@@ -56,7 +56,7 @@ export async function TeamPreviewSection({ locale }: { locale: string }) {
     return (
         <>
             {/* Founder */}
-            <section id="team" className="bg-brand-milk py-20 lg:py-20">
+            <section id="team" className="bg-brand-milk py-14 lg:pb-10 lg:pt-20">
                 <Container className="text-center">
                     <h2 className="font-heading text-4xl font-bold text-brand-green sm:text-5xl">
                         {team.eyebrow}
@@ -71,7 +71,7 @@ export async function TeamPreviewSection({ locale }: { locale: string }) {
 
             {/* Carousel */}
             {carouselMembers.length > 0 && (
-                <section className="overflow-x-clip bg-brand-milk py-20 lg:py-12">
+                <section className="overflow-x-clip bg-brand-milk pb-14 pt-4 lg:pb-20 lg:pt-6">
                     <Container>
                         <TeamCarousel
                             heading={team.carouselHeading || HEADING_FALLBACK[l]}
