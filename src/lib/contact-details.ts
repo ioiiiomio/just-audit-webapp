@@ -27,6 +27,7 @@ export interface ContactDetailDoc {
   type: ContactType;
   value?: string | null;
   addressValue?: string | null;
+  mapCoordinates?: string | null;
   order?: number | null;
 }
 

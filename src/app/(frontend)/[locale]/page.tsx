@@ -9,8 +9,10 @@ import { buildAlternates } from "@/lib/seo";
 import { AboutSection } from "@/components/sections/about-section";
 import { ApproachSection } from "@/components/sections/approach-section";
 import { CertificatesSection } from "@/components/sections/certificates-section";
+import { ClientsSection } from "@/components/sections/clients-section";
 import { ContactSection } from "@/components/sections/contact-section";
 import { HeroSection } from "@/components/sections/hero-section";
+import { ReviewsSection } from "@/components/sections/reviews-section";
 import { ServicesSection } from "@/components/sections/services-section";
 import { TeamPreviewSection } from "@/components/sections/team-preview-section";
 import { WhyUsSection } from "@/components/sections/why-us-section";
@@ -98,6 +100,7 @@ export default async function HomePage({ params }: Props) {
             <TeamPreviewSection locale={locale} />
             <CertificatesSection locale={locale} />
             <ServicesSection locale={locale} />
+            <ReviewsSection locale={locale} />
 
             <WhyUsSection
                 {...whyUs}
@@ -106,6 +109,7 @@ export default async function HomePage({ params }: Props) {
                 points={whyUs.points ?? []}
             />
 
+            <ClientsSection locale={locale} />
             <ContactSection locale={locale} />
         </main>
     );

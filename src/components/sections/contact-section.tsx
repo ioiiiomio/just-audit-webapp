@@ -2,6 +2,7 @@ import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { MessageCircle, Linkedin, Mail, MapPin } from "lucide-react";
 import { ContactForm } from "@/components/sections/contact-form";
+import { OfficeMap } from "@/components/sections/office-map";
 import { Container } from "@/components/ui/container";
 import { getContactDetails } from "@/lib/get-site-data";
 import {
@@ -103,6 +104,7 @@ export async function ContactSection({ locale }: { locale: string }) {
           />
         </div>
       </Container>
+      <OfficeMap locale={locale} contactDetails={contactDetails} />
     </section>
   );
 }

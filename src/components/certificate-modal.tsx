@@ -8,10 +8,12 @@ interface CertificateModalProps {
   title: string;
   url: string;
   isPdf: boolean;
+  /** "page" = A4 frame for documents, "image" = the photo at its own proportions */
+  fit?: "page" | "image";
   onClose: () => void;
 }
 
-export function CertificateModal({ title, url, isPdf, onClose }: CertificateModalProps) {
+export function CertificateModal({ title, url, isPdf, fit = "page", onClose }: CertificateModalProps) {
   useEffect(() => {
     const handleKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
@@ -41,17 +43,27 @@ export function CertificateModal({ title, url, isPdf, onClose }: CertificateModa
         <X className="size-6" />
       </button>
 
-      <div
-        className="relative h-[92vh] max-h-[1400px] w-auto max-w-[95vw] aspect-[1/1.4142] overflow-hidden rounded-lg bg-white shadow-2xl"
-        onClick={(e) => e.stopPropagation()}
-      >
-        {isPdf ? (
-          <PdfPageCanvas url={url} targetWidth={1200} className="h-full w-full" />
-        ) : (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={url} alt={title} className="h-full w-full object-contain" />
-        )}
-      </div>
+      {fit === "image" && !isPdf ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src={url}
+          alt={title}
+          onClick={(e) => e.stopPropagation()}
+          className="max-h-[88vh] max-w-full rounded-lg object-contain shadow-2xl"
+        />
+      ) : (
+        <div
+          className="relative h-[92vh] max-h-[1400px] w-auto max-w-[95vw] aspect-[1/1.4142] overflow-hidden rounded-lg bg-white shadow-2xl"
+          onClick={(e) => e.stopPropagation()}
+        >
+          {isPdf ? (
+            <PdfPageCanvas url={url} targetWidth={1200} className="h-full w-full" />
+          ) : (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={url} alt={title} className="h-full w-full object-contain" />
+          )}
+        </div>
+      )}
     </div>
   );
 }
