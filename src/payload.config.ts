@@ -10,6 +10,7 @@ import { Users } from "./collections/Users";
 import { Media } from "./collections/Media";
 import { Services } from "./collections/Services";
 import { Certificates } from "./collections/Certificates";
+import { Reviews } from "./collections/Reviews";
 import { Interns } from "./globals/Interns";
 import { SiteSettings } from "./globals/SiteSettings";
 import { Hero } from "./globals/Hero";
@@ -18,6 +19,7 @@ import { Approach } from "./globals/Approach";
 import { TeamMembers } from "./globals/TeamMembers";
 import { Projects } from "@/collections/Projects";
 import { WhyUs } from "./globals/WhyUs";
+import { Clients } from "./globals/Clients";
 import { Submissions } from "./collections/Submissions";
 import { Announcements } from "./collections/Announcements";
 import { NavItems } from "./collections/NavItems";
@@ -85,6 +87,7 @@ export default buildConfig({
       Media,
       ContactDetails,
       Services,
+      Reviews,
       Announcements,
       Certificates,
       NavItems,
@@ -104,6 +107,7 @@ export default buildConfig({
     Approach,
     TeamMembers,
     WhyUs,
+    Clients,
     Interns,
     Footer,
     Careers,

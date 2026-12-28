@@ -1,4 +1,5 @@
 import type { CollectionConfig } from "payload";
+import { parseCoordinates } from "@/lib/map-coordinates";
 
 export const ContactDetails: CollectionConfig = {
   slug: "contact-details",
@@ -45,6 +46,20 @@ export const ContactDetails: CollectionConfig = {
         description: "Full address text (only used when Type = Address)",
         condition: (_, siblingData) => siblingData?.type === "address",
       },
+    },
+    {
+      name: "mapCoordinates",
+      type: "text",
+      admin: {
+        placeholder: "51.118449, 71.414349",
+        description:
+          "Latitude, longitude — copy from Yandex Maps or 2GIS. Puts this office on the map in the contact section; leave empty to keep it off the map.",
+        condition: (_, siblingData) => siblingData?.type === "address",
+      },
+      validate: (value: string | null | undefined) =>
+        !value?.trim() ||
+        parseCoordinates(value) !== null ||
+        "Use latitude, longitude, e.g. 51.118449, 71.414349",
     },
     {
       name: "order",

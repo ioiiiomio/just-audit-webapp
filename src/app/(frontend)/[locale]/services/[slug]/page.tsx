@@ -6,7 +6,7 @@ import { getPayload } from "payload";
 import config from "@payload-config";
 import { RichText } from "@payloadcms/richtext-lexical/react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { ArrowLeft, Briefcase, Quote, Star } from "lucide-react";
+import { ArrowLeft, Briefcase } from "lucide-react";
 
 import type { Media, Service } from "@/payload-types";
 import type { Locale } from "@/i18n/routing";
@@ -14,7 +14,7 @@ import { Link } from "@/i18n/navigation";
 import { buildAlternates } from "@/lib/seo";
 import { resolveIcon } from "@/lib/resolve-icon";
 import { CmsLinkButton, HeadingRule } from "@/components/ui/project-ui";
-import { GalleryCarousel } from "@/components/ui/gallery-carousel";
+import { ImageGrid } from "@/components/ui/image-grid";
 
 export const revalidate = 3600;
 
@@ -89,7 +89,6 @@ export default async function ServicePage({ params }: { params: Params }) {
     .map(asMedia)
     .filter((m): m is Media => !!m)
     .map((m) => ({ id: m.id, url: m.url!, alt: m.alt ?? "" }));
-  const reviews = (service.reviews ?? []).filter((r) => r.text?.trim());
   const ctaLink = { label: tNav("cta"), url: `/${locale}#contact` };
 
   return (
@@ -151,43 +150,7 @@ export default async function ServicePage({ params }: { params: Params }) {
           <h2 className="mb-10 text-center font-heading text-3xl font-bold text-brand-green">
             {t("gallery")}
           </h2>
-          <GalleryCarousel images={gallery} />
-        </section>
-      )}
-
-      {/* ── Reviews ──────────────────────────────────────── */}
-      {reviews.length > 0 && (
-        <section className="bg-brand-milk py-16">
-          <div className="container mx-auto px-4">
-            <h2 className="mb-10 text-center font-heading text-3xl font-bold text-brand-green">
-              {t("reviews")}
-            </h2>
-            <ul className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {reviews.map((review) => (
-                <li key={review.id} className="flex flex-col rounded-2xl bg-white p-8 shadow-sm">
-                  <Quote className="h-7 w-7 text-brand-green/30" aria-hidden />
-                  {review.rating ? (
-                    <div className="mt-4 flex gap-1" aria-label={`${review.rating}/5`}>
-                      {Array.from({ length: 5 }, (_, i) => (
-                        <Star
-                          key={i}
-                          className={i < review.rating! ? "h-4 w-4 fill-brand-green text-brand-green" : "h-4 w-4 text-brand-green/25"}
-                          aria-hidden
-                        />
-                      ))}
-                    </div>
-                  ) : null}
-                  <p className="mt-4 flex-1 whitespace-pre-line leading-relaxed text-foreground/80">
-                    {review.text}
-                  </p>
-                  <div className="mt-6 border-t border-brand-beige pt-4">
-                    <p className="font-heading font-bold text-brand-green">{review.author}</p>
-                    {review.role && <p className="text-sm text-muted-foreground">{review.role}</p>}
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </div>
+          <ImageGrid images={gallery} openLabel={t("openPhoto")} />
         </section>
       )}
 
