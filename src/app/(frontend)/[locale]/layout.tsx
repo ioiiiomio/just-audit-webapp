@@ -3,7 +3,6 @@ import { NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import {
   Montserrat,
-  Montserrat_Alternates,
   Cormorant,
 } from "next/font/google";
 import { notFound } from "next/navigation";
@@ -19,19 +18,13 @@ import { Footer } from "@/components/layout/footer";
 
 const playfair = Cormorant({
   subsets: ["latin", "cyrillic", "cyrillic-ext"],
-  weight: ["400"],
+  weight: ["400", "700"],
   variable: "--font-playfair",
   display: "swap",
 });
 const montserrat = Montserrat({
-  subsets: ["latin", "cyrillic"],
+  subsets: ["latin", "cyrillic", "cyrillic-ext"], // cyrillic-ext: Kazakh letters
   variable: "--font-montserrat",
-  display: "swap",
-});
-const montserratAlt = Montserrat_Alternates({
-  subsets: ["latin", "cyrillic"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-montserrat-alt",
   display: "swap",
 });
 
@@ -111,7 +104,7 @@ export default async function LocaleLayout({ children, params }: Props) {
   return (
       <html lang={HTML_LANG[locale] ?? locale} data-scroll-behavior="smooth">
       <body
-          className={`${playfair.variable} ${montserrat.variable} ${montserratAlt.variable} flex min-h-dvh flex-col bg-brand-milk font-body text-brand-black antialiased`}
+          className={`${playfair.variable} ${montserrat.variable} flex min-h-dvh flex-col bg-brand-milk font-body text-brand-black antialiased`}
       >
       <NextIntlClientProvider locale={locale} messages={messages}>
         <Navbar locale={locale as Locale} />

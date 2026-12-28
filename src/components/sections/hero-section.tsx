@@ -58,7 +58,7 @@ export function HeroSection({
 
             <Container className="relative z-10">
                 <div className="max-w-lg">
-                    <h1 className="font-heading text-3xl font-bold uppercase leading-[1.2] text-brand-green lg:text-[3rem]">
+                    <h1 className="font-heading text-4xl font-bold leading-[1.1] text-brand-green lg:text-[3.5rem]">
                         {title}
                     </h1>
                     <p className="mt-5 max-w-md font-body text-base text-brand-black/80 lg:mt-6 lg:text-lg">
@@ -67,7 +67,7 @@ export function HeroSection({
                     <Button
                         asChild
                         size="lg"
-                        className="mt-8 bg-brand-green font-heading text-base text-brand-milk hover:bg-brand-green/90 lg:mt-10 lg:text-lg"
+                        className="mt-8 bg-brand-green font-body text-base font-medium text-brand-milk hover:bg-brand-green/90 lg:mt-10"
                     >
                         <Link href="#contact">{ctaLabel}</Link>
                     </Button>

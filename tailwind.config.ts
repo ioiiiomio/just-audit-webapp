@@ -50,7 +50,7 @@ const config: Config = {
       fontFamily: {
         heading: ['var(--font-playfair)', 'serif'],
         body: ['var(--font-montserrat)', 'sans-serif'],
-        label: ['var(--font-montserrat-alt)', 'sans-serif'],
+        label: ['var(--font-montserrat)', 'sans-serif'],
       },
       borderRadius: {
         lg: 'var(--radius)',

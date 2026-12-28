@@ -34,7 +34,7 @@ export function WhyUsSection({
       : "/images/why-us-bg.png";
 
   return (
-    <section id="why-us" className="relative overflow-hidden py-20 lg:py-28">
+    <section id="why-us" className="relative overflow-hidden py-14 lg:py-20">
       <Image
         src={imageUrl ?? "/images/why-us-bg.png"}
         alt=""
@@ -47,11 +47,11 @@ export function WhyUsSection({
           <span className="font-label text-sm font-bold uppercase tracking-wide text-brand-green">
             {eyebrow}
           </span>
-          <h2 className="mt-4 font-heading text-4xl font-bold leading-tight text-brand-green sm:text-5xl">
+          <h2 className="mt-4 font-heading text-4xl font-bold leading-tight text-brand-green sm:text-5xl sm:leading-tight">
             {title}
           </h2>
         </div>
-        <div className="mt-16 flex flex-wrap justify-center gap-6">
+        <div className="mt-10 lg:mt-12 flex flex-wrap justify-center gap-6">
           {points.map((point, index) => {
             const Icon = getIcon(point.icon);
             return (
