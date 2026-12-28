@@ -53,7 +53,7 @@ export async function ContactSection({ locale }: { locale: string }) {
   ); // drop entries with no content at all
 
   return (
-    <section id="contact" className="scroll-mt-20 bg-brand-milk py-14 lg:py-20">
+    <section id="contact" className="scroll-mt-20 bg-brand-milk py-16 lg:py-24">
       <Container className="grid gap-16 lg:grid-cols-2 lg:gap-24">
         <div>
           <h2 className="font-heading text-4xl font-bold leading-tight text-brand-green sm:text-5xl sm:leading-tight">
@@ -85,7 +85,7 @@ export async function ContactSection({ locale }: { locale: string }) {
             ))}
           </ul>
         </div>
-        <div className="lg:border-l lg:border-brand-black/10 lg:pl-16">
+        <div className="lg:border-l lg:border-b-emerald-950 lg:pl-16">
           <ContactForm
             labels={{
               name: t("form.name"),

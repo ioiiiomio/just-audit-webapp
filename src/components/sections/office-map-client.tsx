@@ -33,11 +33,13 @@ export function OfficeMapClient({
   const directions = [
     {
       label: labels.yandex,
-      href: `https://yandex.kz/maps/?pt=${office.lng},${office.lat}&z=17&l=map`,
+      // "whatshere" opens the building's card, not just a bare pin
+      href: `https://yandex.kz/maps/?whatshere%5Bpoint%5D=${office.lng},${office.lat}&whatshere%5Bzoom%5D=17`,
     },
     {
       label: labels.twoGis,
-      href: `https://2gis.kz/geo/${office.lng},${office.lat}`,
+      // Without ?m= (map centre/zoom) 2GIS opens the whole city instead of the building
+      href: `https://2gis.kz/geo/${office.lng}%2C${office.lat}?m=${office.lng}%2C${office.lat}%2F17`,
     },
   ];
 

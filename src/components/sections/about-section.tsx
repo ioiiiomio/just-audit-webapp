@@ -33,7 +33,7 @@ export function AboutSection({
   principles,
 }: AboutSectionProps) {
   return (
-    <section id="about" className="bg-brand-milk py-14 lg:py-20">
+    <section id="about" className="bg-brand-milk py-16 lg:py-24">
       <Container className="grid gap-16 lg:grid-cols-2 lg:gap-24">
         <div>
           <span className="font-label text-sm font-bold uppercase tracking-wide text-brand-green">

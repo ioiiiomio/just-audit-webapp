@@ -26,7 +26,7 @@ export function ApproachSection({
       : "/images/approach-desk.png";
 
   return (
-    <section className="relative overflow-hidden py-14 lg:py-20">
+    <section className="relative overflow-hidden py-16 lg:py-24">
       <Image
         src={imageUrl ?? "/images/approach-desk.png"}
         alt=""

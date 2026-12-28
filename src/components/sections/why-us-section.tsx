@@ -34,7 +34,7 @@ export function WhyUsSection({
       : "/images/why-us-bg.png";
 
   return (
-    <section id="why-us" className="relative overflow-hidden py-14 lg:py-20">
+    <section id="why-us" className="relative overflow-hidden py-16 lg:py-24">
       <Image
         src={imageUrl ?? "/images/why-us-bg.png"}
         alt=""
