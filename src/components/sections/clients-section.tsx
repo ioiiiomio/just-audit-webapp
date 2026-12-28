@@ -1,7 +1,10 @@
+import type { CSSProperties } from "react";
 import Image from "next/image";
 import { getPayload } from "payload";
 import config from "@payload-config";
 import { Container } from "@/components/ui/container";
+
+const MAX_COLUMNS = 6;
 
 export async function ClientsSection({ locale }: { locale: string }) {
   const payload = await getPayload({ config });
@@ -28,28 +31,35 @@ export async function ClientsSection({ locale }: { locale: string }) {
             {clients.title}
           </h2>
         )}
-        <ul className="flex flex-wrap justify-center gap-4 sm:gap-6">
-          {items.map((item, index) => (
-            <li
-              key={item.id ?? index}
-              className="flex w-[calc(50%-8px)] flex-col items-center rounded-2xl bg-white p-6 text-center shadow-sm sm:w-[calc(33.333%-16px)] lg:w-[calc(25%-18px)]"
-            >
-              <div className="relative h-20 w-full">
-                {/* The name is printed below, so the logo itself is decorative */}
-                <Image
-                  src={item.logo}
-                  alt=""
-                  fill
-                  sizes="(min-width: 1024px) 220px, (min-width: 640px) 30vw, 45vw"
-                  className="object-contain"
-                />
-              </div>
-              <p className="mt-4 font-label text-sm font-medium text-brand-black">
-                {item.name}
-              </p>
-            </li>
-          ))}
-        </ul>
+        {/* Cells sit 1px apart and each draws a 1px ring into that gap, so neighbours
+            share one hairline; overflow-hidden cuts the lines on the outer edge. */}
+        <div
+          className="mx-auto overflow-hidden lg:max-w-[calc(var(--cols)*12rem)]"
+          style={{ "--cols": Math.min(items.length, MAX_COLUMNS) } as CSSProperties}
+        >
+          <ul className="grid grid-cols-2 gap-px sm:grid-cols-3 lg:grid-cols-[repeat(var(--cols),minmax(0,1fr))]">
+            {items.map((item, index) => (
+              <li
+                key={item.id ?? index}
+                className="flex aspect-square flex-col items-center gap-3 bg-white p-5 text-center ring-1 ring-[#D8D3CA]"
+              >
+                <div className="relative w-full flex-1">
+                  {/* The name is printed below, so the logo itself is decorative */}
+                  <Image
+                    src={item.logo}
+                    alt=""
+                    fill
+                    sizes="(min-width: 1024px) 160px, (min-width: 640px) 30vw, 45vw"
+                    className="object-contain"
+                  />
+                </div>
+                <p className="line-clamp-2 font-label text-xs font-medium text-brand-black/80">
+                  {item.name}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </div>
       </Container>
     </section>
   );
